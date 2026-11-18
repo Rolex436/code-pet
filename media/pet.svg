@@ -1,29 +1,38 @@
-
 <svg id="pet" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+  <ellipse id="pet-shadow" cx="100" cy="148" rx="45" ry="6" fill="var(--pet-shadow)"/>
+
   <g id="pet-body-group">
+    <path id="pet-tail" d="M150 120 Q185 115 180 85" stroke="var(--pet-fur)"
+          stroke-width="10" stroke-linecap="round" fill="none"/>
+
     <path id="pet-ear-left" d="M55 55 L40 20 L80 48 Z" fill="var(--pet-fur)"/>
     <path id="pet-ear-right" d="M145 55 L160 20 L120 48 Z" fill="var(--pet-fur)"/>
+    <path d="M56 49 L47 30 L70 46 Z" fill="var(--pet-ear-inner)"/>
+    <path d="M144 49 L153 30 L130 46 Z" fill="var(--pet-ear-inner)"/>
 
     <ellipse id="pet-body" cx="100" cy="100" rx="55" ry="45" fill="var(--pet-fur)"/>
-
-    <path id="pet-tail" d="M150 120 Q185 115 180 85"
-      stroke="var(--pet-fur)" stroke-width="10"
-      stroke-linecap="round" fill="none"/>
+    <ellipse cx="100" cy="130" rx="28" ry="14" fill="var(--pet-belly)"/>
+    <ellipse cx="80" cy="145" rx="13" ry="6" fill="var(--pet-paw)"/>
+    <ellipse cx="120" cy="145" rx="13" ry="6" fill="var(--pet-paw)"/>
 
     <g id="pet-face">
+      <circle cx="68" cy="104" r="6" fill="var(--pet-cheek)"/>
+      <circle cx="132" cy="104" r="6" fill="var(--pet-cheek)"/>
       <g id="pet-eye-left">
         <circle cx="80" cy="90" r="9" fill="var(--pet-eye-white)"/>
         <circle id="pet-pupil-left" cx="80" cy="90" r="4.5" fill="var(--pet-pupil)"/>
       </g>
-
       <g id="pet-eye-right">
         <circle cx="120" cy="90" r="9" fill="var(--pet-eye-white)"/>
         <circle id="pet-pupil-right" cx="120" cy="90" r="4.5" fill="var(--pet-pupil)"/>
       </g>
-
-      <path id="pet-mouth" d="M92 112 Q100 118 108 112"
-        stroke="var(--pet-pupil)" stroke-width="2.5"
-        stroke-linecap="round" fill="none"/>
+      <path d="M96 103 L104 103 L100 108 Z" fill="var(--pet-nose)"/>
+      <path id="pet-mouth" d="M92 112 Q100 118 108 112" stroke="var(--pet-pupil)"
+            stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <path d="M60 99 L44 95 M60 105 L44 108 M140 99 L156 95 M140 105 L156 108"
+            stroke="var(--pet-pupil)" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>
     </g>
   </g>
+
+  <text id="pet-zzz" x="148" y="42" font-size="18" font-family="sans-serif" fill="var(--pet-pupil)">z</text>
 </svg>
