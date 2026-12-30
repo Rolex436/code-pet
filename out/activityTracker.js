@@ -4,6 +4,7 @@ exports.startActivityTracker = startActivityTracker;
 exports.getActivity = getActivity;
 exports.getLastActiveTime = getLastActiveTime;
 exports.saveActivity = saveActivity;
+exports.resetActivity = resetActivity;
 const vscode = require("vscode");
 const activityKey = 'codePet.activity';
 const decayRate = 0.2;
@@ -70,4 +71,8 @@ function addActivity(points) {
     lastActiveTime = Date.now();
     activityNeedsSaving = true;
 }
-//# sourceMappingURL=activityTracker.js.map
+function resetActivity() {
+    score = 0;
+    lastActiveTime = Date.now();
+    return saveActivity();
+}

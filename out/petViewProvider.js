@@ -2,60 +2,58 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.PetViewProvider = void 0;
 const vscode = require("vscode");
-const fs = require("fs");
-const path = require("path");
 class PetViewProvider {
-    extensionUri;
-    view;
-    constructor(extensionUri) {
-        this.extensionUri = extensionUri;
+    homeFolder;
+    petPanel;
+    currentFeeling = 'happy';
+    constructor(homeFolder) {
+        this.homeFolder = homeFolder;
     }
-    resolveWebviewView(webviewView) {
-        this.view = webviewView;
-        webviewView.webview.options = {
+    resolveWebviewView(petPanel) {
+        this.petPanel = petPanel;
+        petPanel.webview.options = {
             enableScripts: true,
-            localResourceRoots: [vscode.Uri.joinPath(this.extensionUri, 'media')]
+            localResourceRoots: [vscode.Uri.joinPath(this.homeFolder, 'media')]
         };
-        webviewView.webview.html = this.getHtml(webviewView.webview);
-        webviewView.webview.onDidReceiveMessage((message) => {
-            if (message.type === 'ready') {
-                this.view?.webview.postMessage({ type: 'mood', mood: this.lastMood });
+        petPanel.webview.html = this.buildPetPage(petPanel.webview);
+        petPanel.webview.onDidReceiveMessage((note) => {
+            if (note.type === 'ready') {
+                this.setMood(this.currentFeeling);
             }
         });
     }
-    lastMood = 'happy';
-    setMood(mood) {
-        this.lastMood = mood;
-        this.view?.webview.postMessage({ type: 'mood', mood });
+    setMood(newFeeling) {
+        this.currentFeeling = newFeeling;
+        this.petPanel?.webview.postMessage({ type: 'mood', mood: newFeeling });
     }
-    getHtml(webview) {
-        const mediaUri = vscode.Uri.joinPath(this.extensionUri, 'media');
-        const cssUri = webview.asWebviewUri(vscode.Uri.joinPath(mediaUri, 'pet.css'));
-        const jsUri = webview.asWebviewUri(vscode.Uri.joinPath(mediaUri, 'pet.js'));
-        const petSvg = fs.readFileSync(path.join(mediaUri.fsPath, 'pet.svg'), 'utf8');
-        const nonce = getNonce();
+    buildPetPage(petScreen) {
+        const findFile = (fileName) => petScreen.asWebviewUri(vscode.Uri.joinPath(this.homeFolder, 'media', fileName));
+        const petPictures = ['happy', 'excited', 'idle', 'sleepy']
+            .map((feeling) => `<img class="pet-pic ${feeling}-pic" src="${findFile(`${feeling}.png`)}" alt="${feeling} pet">`)
+            .join('\n  ');
+        const secretKey = makeSecretKey();
         return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'none'; style-src ${webview.cspSource}; img-src ${webview.cspSource}; script-src 'nonce-${nonce}';">
-  <link rel="stylesheet" href="${cssUri}">
+        content="default-src 'none'; style-src ${petScreen.cspSource}; img-src ${petScreen.cspSource}; script-src 'nonce-${secretKey}';">
+  <link rel="stylesheet" href="${findFile('pet.css')}">
 </head>
 <body class="mood-happy">
-  ${petSvg}
-  <script nonce="${nonce}" src="${jsUri}"></script>
+  ${petPictures}
+  <script nonce="${secretKey}" src="${findFile('pet.js')}"></script>
 </body>
 </html>`;
     }
 }
 exports.PetViewProvider = PetViewProvider;
-function getNonce() {
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-    let text = '';
-    for (let i = 0; i < 32; i++) {
-        text += chars.charAt(Math.floor(Math.random() * chars.length));
+function makeSecretKey() {
+    const letterBag = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    let secretKey = '';
+    for (let turn = 0; turn < 32; turn++) {
+        secretKey += letterBag.charAt(Math.floor(Math.random() * letterBag.length));
     }
-    return text;
+    return secretKey;
 }
 //# sourceMappingURL=petViewProvider.js.map
