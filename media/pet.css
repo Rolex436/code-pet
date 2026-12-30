@@ -127,3 +127,9 @@ body.mood-sleepy #pet-zzz {
   100% { opacity: 0; transform: translate(6px, -10px); }
 }
 
+.pet-pic { display: none; width: 100%; max-width: 200px; margin: 0 auto; }
+
+.mood-happy .happy-pic,
+.mood-excited .excited-pic,
+.mood-idle .idle-pic,
+.mood-sleepy .sleepy-pic { display: block; }

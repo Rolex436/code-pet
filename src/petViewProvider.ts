@@ -32,8 +32,8 @@ export class PetViewProvider implements vscode.WebviewViewProvider {
     const findFile = (fileName: string) =>
       petScreen.asWebviewUri(vscode.Uri.joinPath(this.homeFolder, 'media', fileName));
 
-    const petPictures = ['happy', 'excited', 'idle', 'sleepy']
-      .map((feeling) => `<img class="pet-pic ${feeling}-pic" src="${findFile(`${feeling}.png`)}" alt="${feeling} pet">`)
+        const petPictures = ['happy', 'excited', 'idle', 'sleepy']
+      .map((feeling) => `<img class="pet-pic ${feeling}-pic" src="${findFile(`cat ${feeling}.jpg`)}" alt="${feeling} pet">`)
       .join('\n  ');
 
     const secretKey = makeSecretKey();

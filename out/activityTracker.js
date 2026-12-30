@@ -76,3 +76,4 @@ function resetActivity() {
     lastActiveTime = Date.now();
     return saveActivity();
 }
+//# sourceMappingURL=activityTracker.js.map

@@ -29,7 +29,7 @@ class PetViewProvider {
     buildPetPage(petScreen) {
         const findFile = (fileName) => petScreen.asWebviewUri(vscode.Uri.joinPath(this.homeFolder, 'media', fileName));
         const petPictures = ['happy', 'excited', 'idle', 'sleepy']
-            .map((feeling) => `<img class="pet-pic ${feeling}-pic" src="${findFile(`${feeling}.png`)}" alt="${feeling} pet">`)
+            .map((feeling) => `<img class="pet-pic ${feeling}-pic" src="${findFile(`cat ${feeling}.jpg`)}" alt="${feeling} pet">`)
             .join('\n  ');
         const secretKey = makeSecretKey();
         return `<!DOCTYPE html>
