@@ -92,7 +92,8 @@ function addActivity(points: number) {
 }
 
 export function resetActivity() {
-  score = 0;
+  activityScore = 0;
   lastActiveTime = Date.now();
+  activityNeedsSaving =true;
   return saveActivity();
 }

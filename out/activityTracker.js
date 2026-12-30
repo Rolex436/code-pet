@@ -72,8 +72,9 @@ function addActivity(points) {
     activityNeedsSaving = true;
 }
 function resetActivity() {
-    score = 0;
+    activityScore = 0;
     lastActiveTime = Date.now();
+    activityNeedsSaving = true;
     return saveActivity();
 }
 //# sourceMappingURL=activityTracker.js.map
